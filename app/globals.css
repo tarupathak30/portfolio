@@ -1,26 +1,194 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------- Base ---------------- */
+
+body {
+  background: radial-gradient(circle at top, #0f0f12, #050505);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------- Typography ---------------- */
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* ---------------- Page Animation ---------------- */
+
+main {
+  min-height: 80vh;
+  animation: fadeInPage 0.8s ease;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------- Navbar ---------------- */
+
+nav {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+nav a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+/* animated underline */
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #3b82f6;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------------- Buttons ---------------- */
+
+.btn-primary {
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+}
+
+.btn-outline {
+  border: 1px solid #ffffff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: black;
+  transform: translateY(-2px);
+}
+
+/* ---------------- Project Cards ---------------- */
+
+.card {
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  padding: 26px;
+  background: linear-gradient(145deg, #0e0e11, #090909);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glowing border animation */
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(120deg,#3b82f6,#9333ea,#3b82f6);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* ---------------- Floating background blobs ---------------- */
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.15), transparent);
+  top: -200px;
+  left: -200px;
+  filter: blur(120px);
+  animation: blobMove 18s infinite linear;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(147,51,234,0.15), transparent);
+  bottom: -200px;
+  right: -200px;
+  filter: blur(120px);
+  animation: blobMove 25s infinite linear reverse;
+}
+
+@keyframes blobMove {
+  0% {
+    transform: translate(0px,0px);
+  }
+  50% {
+    transform: translate(80px,40px);
+  }
+  100% {
+    transform: translate(0px,0px);
+  }
+}
+
+/* ---------------- Footer ---------------- */
+
+footer {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* ---------------- Link hover glow ---------------- */
+
+a {
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #60a5fa;
 }
