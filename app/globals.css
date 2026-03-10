@@ -46,13 +46,19 @@ main {
 /* ---------------- Navbar ---------------- */
 
 nav {
-  background: rgba(10, 10, 10, 0.7);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5e7eb;
+  padding : 2px; 
+}
+nav a {
+  color: #374151;
+  font-weight: 500;
+  position: relative;
 }
 
-nav a {
-  position: relative;
-  transition: color 0.25s ease;
+nav a:hover {
+  color: #2563eb;
 }
 
 /* animated underline */
@@ -61,11 +67,11 @@ nav a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -4px;
+  bottom: -6px;
   width: 0%;
   height: 2px;
-  background: #3b82f6;
-  transition: width 0.3s ease;
+  background: #2563eb;
+  transition: width .3s ease;
 }
 
 nav a:hover::after {
@@ -75,23 +81,42 @@ nav a:hover::after {
 /* ---------------- Buttons ---------------- */
 
 .btn-primary {
-  background: white;
-  color: black;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 500;
-  transition: all 0.25s ease;
+
+ background: linear-gradient(
+  120deg,
+  #3b82f6,
+  #6366f1,
+  #3b82f6
+  );
+
+  color: white;
+
+  padding: 12px 26px;
+
+  border-radius: 12px;
+
+  margin : 2px; 
+  font-weight: 600;
+
+  transition: all .25s;
+
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 30px
+    rgba(147,51,234,0.4);
+
 }
 
 .btn-outline {
   border: 1px solid #ffffff;
   padding: 10px 20px;
   border-radius: 10px;
+  margin:2px; 
   transition: all 0.25s ease;
 }
 
@@ -100,42 +125,79 @@ nav a:hover::after {
   color: black;
   transform: translateY(-2px);
 }
-
 /* ---------------- Project Cards ---------------- */
 
 .card {
-  border: 1px solid #27272a;
-  border-radius: 14px;
-  padding: 26px;
-  background: linear-gradient(145deg, #0e0e11, #090909);
-  transition: all 0.35s ease;
+  border-radius: 18px;
+  padding: 28px;
   position: relative;
   overflow: hidden;
+  margin : 2.5px; 
+  /* BEFORE HOVER: Blue Gradient & White Text */
+  background: linear-gradient(
+    120deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #3b82f6
+  );
+  background-size: 200% 200%;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  transition:
+    transform .4s cubic-bezier(.22,.61,.36,1),
+    box-shadow .4s ease,
+    background .4s ease,
+    color .4s ease;
 }
 
-/* glowing border animation */
+/* HOVER: White Background & Black Text */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: #ffffff; 
+  color: #000000;
+  
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  border-color: #e2e8f0;
+}
 
-.card::before {
+/* Project links */
+.card a {
+  color: #ffffff; /* White links initially */
+  text-decoration: underline;
+  transition: color .25s ease;
+}
+
+/* Links turn black when card is hovered */
+.card:hover a {
+  color: #000000;
+}
+
+/* Simple Glow/Border Effect (Only visible BEFORE hover) */
+.card::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 1px;
-  background: linear-gradient(120deg,#3b82f6,#9333ea,#3b82f6);
+
+  /* Subtle white inner border */
+  background: rgba(255, 255, 255, 0.3);
+
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
 
-.card:hover::before {
   opacity: 1;
+  transition: opacity .35s ease;
+  pointer-events: none;
 }
 
-.card:hover {
-  transform: translateY(-6px) scale(1.02);
+/* Hide the glowing border effect when we switch to the white background */
+.card:hover::after {
+  opacity: 0;
 }
 
 /* ---------------- Floating background blobs ---------------- */
@@ -191,4 +253,122 @@ a {
 
 a:hover {
   color: #60a5fa;
+}
+
+
+.hero-glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(59,130,246,0.2), transparent);
+  filter: blur(140px);
+  z-index: -1;
+}
+
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #9333ea,
+    #3b82f6
+  );
+
+  background-size: 200%;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0%}
+  100% {background-position: 200%}
+}
+
+
+.particles::before,
+.particles::after {
+
+  content: "";
+  position: fixed;
+
+  width: 400px;
+  height: 400px;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+  z-index: -1;
+
+}
+
+.particles::before {
+
+  background: rgba(59,130,246,0.25);
+  top: 20%;
+  left: 10%;
+
+  animation: floatBlob 18s infinite ease-in-out;
+
+}
+
+.particles::after {
+
+  background: rgba(147,51,234,0.25);
+  bottom: 20%;
+  right: 10%;
+
+  animation: floatBlob 22s infinite ease-in-out;
+
+}
+
+@keyframes floatBlob {
+
+  0% {transform: translate(0px,0px)}
+  50% {transform: translate(80px,40px)}
+  100% {transform: translate(0px,0px)}
+
+}
+
+
+html {
+scroll-behavior: smooth;
+}
+
+
+section {
+  max-width: 1100px;
+  margin: auto;
+}
+
+section:not(:first-child) {
+  border-top: 1px solid #1f1f23;
+}
+
+.about-section {
+  margin-top: 120px;
+  padding: 60px;
+  border-radius: 16px;
+
+  /* Use !important to force the white background */
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+
+  /* Force the text to be black so it doesn't stay white from the body style */
+  color: #111827 !important; 
+
+  /* Ensure it sits ABOVE the floating background blobs */
+  position: relative;
+  z-index: 20; 
+  overflow: hidden;
+}
+
+/* Force every child element inside to be dark */
+.about-section h1, 
+.about-section h2, 
+.about-section p,
+.about-section span {
+  color: #111827 !important;
 }

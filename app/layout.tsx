@@ -14,10 +14,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-black text-white">
+      <body className="bg-black text-white particles">
         <Navbar />
         <main className="max-w-4xl mx-auto p-6">
           {children}
+        <div className="hero-glow top-[-200px] left-1/2 -translate-x-1/2"></div>
         </main>
         <Footer />
       </body>

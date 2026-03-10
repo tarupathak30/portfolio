@@ -1,22 +1,21 @@
 import Link from "next/link"
-
 export default function Navbar() {
 
   return (
 
-    <nav className="border-b border-zinc-800">
+    <nav className="sticky top-0 backdrop-blur-md border-b border-zinc-800">
 
-      <div className="max-w-5xl mx-auto p-4 flex justify-between">
+      <div className="max-w-5xl mx-auto p-4 flex justify-between items-center">
 
         <div className="flex gap-6 text-zinc-300">
 
-          <Link href="/projects">
+          <a href="#projects" className="btn-primary">
             Projects
-          </Link>
+          </a>
 
-          <Link href="/about">
+          <a href="#about" className="btn-primary">
             About
-          </Link>
+          </a>
 
         </div>
 
@@ -25,4 +24,5 @@ export default function Navbar() {
     </nav>
 
   )
+
 }

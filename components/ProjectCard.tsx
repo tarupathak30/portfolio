@@ -2,7 +2,9 @@ type ProjectCardProps = {
   title: string
   desc: string
   link: string
+  tech?: string[]
 }
+
 
 export default function ProjectCard({
   title,
